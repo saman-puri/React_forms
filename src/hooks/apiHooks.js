@@ -50,7 +50,7 @@ const useUser = () => {
         body: JSON.stringify(inputs),
       };
       const result = await fetchData(
-        import.meta.env.VITE_AUTH_API + "/api/v1/users",
+        import.meta.env.VITE_AUTH_API + "/users",  // ✅ FIXED
         fetchOptions
       );
       console.log("postUser result", result);
@@ -70,7 +70,7 @@ const useUser = () => {
         },
       };
       const result = await fetchData(
-        import.meta.env.VITE_AUTH_API + "/api/v1/users/token",
+        import.meta.env.VITE_AUTH_API + "/users/token",  // ✅ FIXED
         fetchOptions
       );
       return result;

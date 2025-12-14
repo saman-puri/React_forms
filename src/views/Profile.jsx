@@ -1,24 +1,7 @@
-import { useState, useEffect } from "react";
-import { useUser } from "../hooks/apiHooks.js";
+import { useUserContext } from "../hooks/contextHooks.js";
 
 const Profile = () => {
-  const { getUserByToken } = useUser();
-  const [user, setUser] = useState(null);
-
-  useEffect(() => {
-    const fetchUser = async () => {
-      const token = localStorage.getItem("token");
-      if (token) {
-        try {
-          const userData = await getUserByToken(token);
-          setUser(userData);
-        } catch (error) {
-          console.error("Failed to fetch user", error);
-        }
-      }
-    };
-    fetchUser();
-  }, []);
+  const { user } = useUserContext();
 
   if (!user) {
     return <h1>Please log in to view profile</h1>;

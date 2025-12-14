@@ -1,10 +1,8 @@
-import { useNavigate } from "react-router-dom";
 import useForm from "../hooks/formHooks.jsx";
-import { useAuthentication } from "../hooks/apiHooks.js";
+import { useUserContext } from "../hooks/contextHooks.js";
 
 const LoginForm = () => {
-  const navigate = useNavigate();
-  const { postLogin } = useAuthentication();
+  const { handleLogin } = useUserContext();
 
   const initValues = {
     username: "",
@@ -13,12 +11,9 @@ const LoginForm = () => {
 
   const doLogin = async () => {
     try {
-      const result = await postLogin(inputs);
-      // assume token is in result.token
-      localStorage.setItem("token", result.token);
-      navigate("/");
-    } catch (error) {
-      console.error("Login error", error.message);
+      await handleLogin(inputs);
+    } catch (e) {
+      alert("Login failed: " + e.message);
     }
   };
 
@@ -26,8 +21,6 @@ const LoginForm = () => {
     doLogin,
     initValues
   );
-
-  console.log(inputs);
 
   return (
     <>
