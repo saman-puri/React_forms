@@ -6,6 +6,7 @@ import Home from "./views/Home.jsx";
 import Profile from "./views/Profile.jsx";
 import Login from "./views/Login.jsx";
 import Logout from "./views/Logout.jsx";
+import Upload from "./views/Upload.jsx";  // ← ADD THIS
 
 const App = () => {
   return (
@@ -23,6 +24,14 @@ const App = () => {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="upload"
+            element={
+              <ProtectedRoute>
+                <Upload />
+              </ProtectedRoute>
+            }
+          />  {/* ← ADD THIS */}
         </Route>
       </Routes>
     </UserProvider>

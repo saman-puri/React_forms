@@ -19,6 +19,7 @@ const Layout = () => {
           </>
         ) : (
           <>
+            <Link to="/upload">Upload</Link> |   {/* ← ADD THIS */}
             <Link to="/profile">Profile</Link> | 
             <Link to="/logout">Logout</Link>
           </>

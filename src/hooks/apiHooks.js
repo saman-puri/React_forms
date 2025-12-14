@@ -50,7 +50,7 @@ const useUser = () => {
         body: JSON.stringify(inputs),
       };
       const result = await fetchData(
-        import.meta.env.VITE_AUTH_API + "/users",  // ✅ FIXED
+        import.meta.env.VITE_AUTH_API + "/users",
         fetchOptions
       );
       console.log("postUser result", result);
@@ -70,7 +70,7 @@ const useUser = () => {
         },
       };
       const result = await fetchData(
-        import.meta.env.VITE_AUTH_API + "/users/token",  // ✅ FIXED
+        import.meta.env.VITE_AUTH_API + "/users/token",
         fetchOptions
       );
       return result;
@@ -82,4 +82,84 @@ const useUser = () => {
   return { postUser, getUserByToken, loading };
 };
 
-export { useAuthentication, useUser };
+const useFile = () => {
+  const [loading, setLoading] = useState(false);
+
+  const postFile = async (file, token) => {
+    setLoading(true);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const fetchOptions = {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + token,
+        },
+        body: formData,
+      };
+
+      const result = await fetchData(
+        import.meta.env.VITE_UPLOAD_SERVER + "/upload",
+        fetchOptions
+      );
+      console.log("postFile result", result);
+      return result;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return { postFile, loading };
+};
+
+const useMedia = () => {
+  const [loading, setLoading] = useState(false);
+
+  const getMedia = async () => {
+    setLoading(true);
+    try {
+      const result = await fetchData(
+        import.meta.env.VITE_MEDIA_API + "/media"
+      );
+      return result;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const postMedia = async (fileResult, inputs, token) => {
+    setLoading(true);
+    try {
+      const mediaData = {
+        title: inputs.title,
+        description: inputs.description,
+        filename: fileResult.data.filename,
+        filesize: fileResult.data.filesize,
+        media_type: fileResult.data.media_type,
+      };
+
+      const fetchOptions = {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
+        },
+        body: JSON.stringify(mediaData),
+      };
+
+      const result = await fetchData(
+        import.meta.env.VITE_MEDIA_API + "/media",
+        fetchOptions
+      );
+      console.log("postMedia result", result);
+      return result;
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return { getMedia, postMedia, loading };
+};
+
+export { useAuthentication, useUser, useFile, useMedia };
